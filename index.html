@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1" />
+<meta name="theme-color" content="#edf2fa" />
+<title>替她，再选一次 · 校园副业互动报道</title>
+<meta name="description" content="三个人，三段真实的校园副业。选一个，替她重做一遍决定。" />
+<link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+<div class="stage">
+  <aside class="brief" aria-hidden="true">
+    <p class="brief__kicker">融合新闻学 · 互动报道</p>
+    <h1 class="brief__title">替她，<br />再选一次</h1>
+    <p class="brief__lede">三个人，<br />三段真实的校园副业。</p>
+    <p class="brief__desc">直播中控（被骗）、学院助管（对照组）、宿舍约妆（踩坑）。你替她们重做一遍做过的决定，看自己会走到哪里。</p>
+    <ul class="brief__facts">
+      <li><b>3</b><span>个人</span></li>
+      <li><b>4</b><span>步决定</span></li>
+      <li><b>1</b><span>份账单</span></li>
+    </ul>
+    <p class="brief__hint">手机纵向体验更佳 · 轻点屏幕可跳过动画</p>
+    <p class="brief__credit">第一组 · 区晓珺 王雅婷 周倩楠 潘锦晖 王彤 黄伊铌 潘玥颐</p>
+  </aside>
+
+  <div class="device">
+    <div class="device__frame">
+      <div class="screen" id="screen">
+        <div class="statusbar">
+          <span class="statusbar__time" id="sb-clock">22:10</span>
+          <span class="statusbar__right">
+            <svg class="sb-icon" viewBox="0 0 18 12" aria-hidden="true"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5" width="3" height="7" rx="1"/><rect x="10" y="2.5" width="3" height="9.5" rx="1" opacity=".35"/><rect x="15" y="0" width="3" height="12" rx="1" opacity=".35"/></svg>
+            <svg class="sb-icon" viewBox="0 0 16 12" aria-hidden="true"><path d="M1 4.2a11 11 0 0 1 14 0M4 7.2a7 7 0 0 1 8 0M7 10.2a2.6 2.6 0 0 1 2 0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            <span class="sb-battery"><i style="width:64%"></i></span>
+          </span>
+        </div>
+
+        <!-- 开场 -->
+        <section class="pane pane--intro is-active" id="screen-intro">
+          <div class="intro__glow"></div>
+          <div class="intro">
+            <p class="intro__kicker">校园副业 · 互动体验</p>
+            <h2 class="intro__time">替她，<br /><em>再选一次</em></h2>
+            <p class="intro__lede">三个人，三段真实的校园副业。<br />选一个，替她重做一遍她做过的决定。</p>
+            <p class="intro__meta">3 个人 · 约 5 分钟 · 结局是“代价”</p>
+            <button class="btn btn--primary" id="btn-start">
+              <span>开始选择</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <div class="friend" id="friend-result" hidden>
+              <span class="friend__tag">TA 的结果</span>
+              <p class="friend__text" id="friend-text"></p>
+            </div>
+            <p class="intro__note">对话与金额来自 2026 年 11 月采访，人物为化名。<br />数据来自本组问卷与公开报道，文末附来源。</p>
+            <div class="intro__collected" id="intro-collected"></div>
+          </div>
+          <p class="intro__credit">第一组 · 融合新闻学</p>
+        </section>
+
+        <!-- 选人 -->
+        <section class="pane pane--choose" id="screen-choose">
+          <div class="choose">
+            <p class="choose__kicker">三个人，三段真实的副业</p>
+            <h2 class="choose__title">替谁，再选一次？</h2>
+            <p class="choose__sub">每一步，你都能看见她当时真实的选择。</p>
+            <div class="choose__cards" id="choose-cards"></div>
+            <button class="btn btn--ghost choose__back" id="btn-back-intro">← 返回</button>
+          </div>
+        </section>
+
+        <!-- 聊天 -->
+        <section class="pane pane--chat" id="screen-chat">
+          <header class="chat-head">
+            <button class="icon-btn" id="btn-quit" aria-label="回到开头">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <div class="chat-head__text">
+              <h2 id="chat-title">校园兼职·日结⑤群</h2>
+              <p id="chat-sub">498 人</p>
+            </div>
+            <button class="icon-btn" id="btn-sound" aria-label="开关音效" aria-pressed="true">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path id="sound-path" d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            </button>
+          </header>
+          <div class="progress"><i id="progress-fill"></i></div>
+          <div class="chapter-strip"><span id="chapter-label">01 · 接单</span><span class="chapter-dots" id="chapter-dots"></span></div>
+          <div class="notice" id="notice" hidden></div>
+          <main class="messages" id="messages" aria-live="polite"></main>
+          <footer class="dock">
+            <p class="dock__prompt" id="prompt"></p>
+            <div class="dock__list" id="choices"></div>
+          </footer>
+          <div class="tap-hint" id="tap-hint">轻点屏幕继续</div>
+        </section>
+
+        <!-- 结局 -->
+        <section class="pane pane--ending" id="screen-ending">
+          <div class="ending-scroll" id="ending-scroll">
+            <p class="ending__no" id="end-no">结局</p>
+            <h2 class="ending__title" id="end-title"></h2>
+            <p class="ending__tag" id="end-tag"></p>
+            <figure class="vblock" id="end-video" hidden>
+              <div class="vblock__stage" id="vstage">
+                <video id="end-video-el" playsinline webkit-playsinline x5-playsinline preload="metadata"></video>
+                <button class="vblock__tap" id="vplay" type="button" aria-label="播放视频">
+                  <span class="vblock__tapicon">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7V5z" fill="currentColor"/></svg>
+                  </span>
+                  <span id="vplay-label">播放</span>
+                </button>
+                <button class="vblock__sound" id="vsound" type="button" hidden>声音已关 · 点这里开</button>
+              </div>
+              <figcaption class="vblock__cap">
+                <span class="vblock__kicker">真实的人</span>
+                <p id="vcap"></p>
+              </figcaption>
+            </figure>
+            <div class="dualtrack" id="end-dual"></div>
+            <p class="diverge" id="end-diverge"></p>
+            <div class="bill" id="end-bill"></div>
+            <div class="compare" id="end-compare"></div>
+            <p class="ending__body" id="end-body"></p>
+            <div class="cards" id="end-cards"></div>
+            <div class="sources" id="end-sources"></div>
+            <button class="btn btn--ghost btn--data" id="btn-data" type="button">📊 看完整数据新闻</button>
+            <div class="ending__actions">
+              <button class="btn btn--primary" id="btn-share"><span>分享结果，邀请朋友</span></button>
+              <div class="ending__actions--row">
+                <button class="btn btn--ghost" id="btn-again"><span>再走一遍</span></button>
+                <button class="btn btn--ghost" id="btn-home">回到开头</button>
+              </div>
+            </div>
+            <p class="ending__collected" id="end-collected"></p>
+            <p class="ending__credit">第一组 · 融合新闻学</p>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 分享结果 -->
+<div class="sheet" id="share-sheet" hidden>
+  <div class="sheet__mask" id="share-mask"></div>
+  <div class="sheet__panel">
+    <p class="sheet__title">分享你的结果</p>
+    <p class="sheet__sub" id="share-sub"></p>
+    <button class="sheet__btn" id="share-poster" type="button">保存结果海报</button>
+    <button class="sheet__btn" id="share-copy" type="button">复制邀请链接</button>
+    <button class="sheet__btn" id="share-guide" type="button">分享到微信</button>
+    <button class="sheet__cancel" id="share-close" type="button">取消</button>
+  </div>
+</div>
+
+<div class="poster" id="poster" hidden>
+  <div class="poster__mask" id="poster-mask"></div>
+  <div class="poster__wrap">
+    <img id="poster-img" alt="结果海报" />
+    <p class="poster__hint">长按图片保存到相册</p>
+    <button class="sheet__cancel poster__close" id="poster-close" type="button">关闭</button>
+  </div>
+</div>
+
+<div class="guide" id="guide" hidden>
+  <div class="guide__mask" id="guide-mask"></div>
+  <div class="guide__panel">
+    <div class="guide__arrow">☝</div>
+    <p class="guide__title">点右上角的「···」</p>
+    <p class="guide__sub">选择「发送给朋友」或「分享到朋友圈」</p>
+    <button class="sheet__cancel" id="guide-close" type="button">知道了</button>
+  </div>
+</div>
+
+<div class="toast" id="toast" hidden></div>
+
+<!-- 数据新闻图集 -->
+<div class="datanews" id="datanews" hidden>
+  <div class="datanews__mask" id="datanews-mask"></div>
+  <div class="datanews__panel">
+    <div class="datanews__head">
+      <p class="datanews__title">数据新闻 · 完整图表</p>
+      <button class="datanews__close" id="datanews-close" type="button" aria-label="关闭">✕</button>
+    </div>
+    <div class="datanews__body" id="datanews-body"></div>
+  </div>
+</div>
+
+<script src="assets/story.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
